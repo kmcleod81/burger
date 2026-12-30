@@ -1,12 +1,9 @@
-DROP DATABASE IF EXISTS burgers_db;
-CREATE database burgers_db;
-
-USE burgers_db;
-
-CREATE TABLE burgers (
- id INT NOT NULL AUTO_INCREMENT,
- burger_name VARCHAR(100) NOT NULL,
- devoured BOOLEAN DEFAULT 0,
- PRIMARY KEY (id)
-);
-
+CREATE TABLE IF NOT EXISTS burgers (
+  id INT NOT NULL AUTO_INCREMENT,
+  burger_name VARCHAR(100) NOT NULL,
+  devoured BOOLEAN NOT NULL DEFAULT 0,
+  visitor_id CHAR(36) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  INDEX (visitor_id)
+) DEFAULT CHARACTER SET utf8mb4

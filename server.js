@@ -1,27 +1,34 @@
-// const connection = require('./config/connection');
+const path = require("path");
 const express = require("express");
-const app = express();
+const { engine } = require("express-handlebars");
+const routes = require("./controllers/burger_controller.js");
 
+const app = express();
 const PORT = process.env.PORT || 8080;
 
-// Serve static content for the app from the "public" directory in the application directory.
-app.use(express.static("public"));
+app.disable("x-powered-by");
+app.use(express.static(path.join(__dirname, "public")));
+app.use(express.json({ limit: "10kb" }));
 
-// Parse request body as JSON
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-
-// Set Handlebars.
-const exphbs = require("express-handlebars");
-
-app.engine("handlebars", exphbs({ defaultLayout: "main" }));
+app.engine("handlebars", engine({ defaultLayout: "main" }));
 app.set("view engine", "handlebars");
-
-// Import routes and give the server access to them.
-const routes = require("./controllers/burger_controller.js");
+app.set("views", path.join(__dirname, "views"));
 
 app.use(routes);
 
-app.listen(PORT, () => {
-    console.log(`App now listening at localhost: ${PORT}`);
+app.use((req, res) => res.status(404).send("Page not found"));
+
+// Log the real problem, but don't show its details to visitors.
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  const status = err.status || 500;
+  if (status >= 500) console.error(err);
+  res.status(status).json({ message: "Something went wrong in the kitchen. Please try again." });
 });
+
+// Vercel starts the app through api/index.js instead.
+if (require.main === module) {
+  app.listen(PORT, () => console.log(`Eat Da Burger is running at http://localhost:${PORT}`));
+}
+
+module.exports = app;

@@ -1,31 +1,22 @@
-// require mysql pkg
-// use dotenv pkg
+require("dotenv").config({ quiet: true });
+const mysql = require("mysql2/promise");
 
-require("dotenv").config();
-const mysql = require('mysql');
+const settings = {
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT || 3306,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  connectionLimit: 5,
+};
 
-let connection; // wouldn't work with const
-
-if (process.env.JAWSDB_URL) {
-    connection = mysql.createConnection(process.env.JAWSDB_URL);
-} else {
-    // Pulls "hidden" file info from .env 
-    connection = mysql.createConnection({
-        host: process.env.DB_HOST,
-        port: process.env.DB_PORT,
-        user: process.env.DB_USER,
-        password: process.env.DB_PASSWORD,
-        database: process.env.DB_NAME
-    });
+if (process.env.DB_SSL === "true") {
+  // Hosted databases need an encrypted connection.
+  settings.ssl = { minVersion: "TLSv1.2", rejectUnauthorized: true };
+} else if (["127.0.0.1", "localhost"].includes(process.env.DB_HOST)) {
+  // Only safe because the database is on this computer.
+  settings.allowPublicKeyRetrieval = true;
 }
 
-// query's to the database happens inside this function below
-connection.connect((err) => {
-    if (err) {
-        throw err;
-    }
-    console.log("connected to the database");
-});
-
-// Export connection for the ORM to use.
-module.exports = connection;
+// A pool reconnects by itself, so one dropped connection can't stop the app.
+module.exports = mysql.createPool(settings);

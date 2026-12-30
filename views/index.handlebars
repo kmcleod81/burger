@@ -1,48 +1,43 @@
-<div class="container">
-    <div class="row col title">
-        <div class="col s12 title-image-h2">
-            <img src="/assets/img/burger.png" alt="Burger">
+<header class="hero">
+    <div class="wrap hero-inner">
+        <div>
             <h1>Eat Da Burger!</h1>
+            <form id="add-burger" novalidate>
+                <label for="burgerName">What are you hungry for?</label>
+                <div class="add-row">
+                    <input type="text" id="burgerName" name="name" maxlength="{{maxName}}" autocomplete="off"
+                        placeholder="Jalapeño Popper Burger" aria-describedby="message">
+                    <button class="button" type="submit">Add burger</button>
+                </div>
+                <p id="message" role="status"></p>
+            </form>
         </div>
-
-        <hr>
-
-        <div class="row devoured-or-not">
-            <div class="col s12 l6" id="notDevoured">
-                <h2>Burgers Menu</h2>
-                <ul>
-                    {{#each burgers}}
-                    {{#unless this.devoured}}
-                    {{> burgers/burger-block devoured=false}}
-                    {{/unless}}
-                    {{/each}}
-                </ul>
-            </div>
-
-            <div class="col s12 l6" id="devoured">
-                <h3>Burgers Devoured!</h3>
-                <ul>
-                    {{#each burgers}}
-                    {{#if this.devoured}}
-                    {{> burgers/burger-block devoured=true}}
-                    {{/if}}
-                    {{/each}}
-                </ul>
-            </div>
-        </div>
-
-        <hr>
-
-        <div class="row create-burger">
-            <div class="col s12">
-                <h4>Add Your Own Burger</h4>
-                <form>
-                    <div class="form-group">
-                        <label class="addNewBurger" for="burgerName">Burger Name: </label>
-                        <input type="text" id="burgerName" name="name">
-                    </div>
-                    <button class="add-burger" id="burgerButton" type="submit">ADD BURGER</button>
-                </form>
-            </div>
-        </div>
+        <img class="burger hero-burger" src="/assets/img/burger.png" alt="" width="397" height="339">
     </div>
+</header>
+
+<main>
+    <section class="wrap menu" aria-labelledby="menu-title">
+        <h2 id="menu-title" tabindex="-1">Burger menu</h2>
+        <ul id="menu" class="tickets">
+            {{#each menu}}{{> burgers/burger-block}}{{/each}}
+        </ul>
+        <p class="empty">You ate everything! Add another burger, or start over.</p>
+    </section>
+
+    <section class="devoured" aria-labelledby="devoured-title">
+        <div class="wrap">
+            <div class="devoured-head">
+                <h2 id="devoured-title">Burgers devoured: <span id="count">{{devoured.length}}</span></h2>
+                <button id="start-over" class="link-button" type="button">Start over</button>
+            </div>
+            <ul id="devoured" class="leftovers">
+                {{#each devoured}}{{> burgers/devoured-block}}{{/each}}
+            </ul>
+            <p class="empty">Nothing yet. Pick a burger and dig in.</p>
+        </div>
+    </section>
+</main>
+
+<template id="burger-template">{{> burgers/burger-block id="" burger_name=""}}</template>
+<template id="devoured-template">{{> burgers/devoured-block burger_name=""}}</template>

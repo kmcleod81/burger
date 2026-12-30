@@ -1,6 +1,5 @@
-<div class="list">
-    {{#if devoured}}{{else}}
-    <button class="devoured" data-id="{{id}}">DEVOUR ME!</button>
-    {{/if}}
-    {{this.burger_name}}
-</div>
+<li class="ticket" data-id="{{id}}">
+    <img class="burger" src="/assets/img/burger.png" alt="" width="397" height="339">
+    <h3 class="burger-name">{{burger_name}}</h3>
+    <button class="button devour" type="button">Devour me!</button>
+</li>

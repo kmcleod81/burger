@@ -1,156 +1,163 @@
-* {
-    box-sizing: border-box;
+/* Colors come from the burger: mustard, ketchup, patty and lettuce. */
+:root {
+  --mustard: #ffc629;
+  --ketchup: #c8201a;
+  --ketchup-dark: #a01511;
+  --patty: #2e130b;
+  --lettuce: #8bc34a;
+  --paper: #ffffff;
+  --display: "Bowlby One", Impact, sans-serif;
 }
 
-.container {
-    position: relative;
-    z-index: 1;
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--patty);
+  color: var(--patty);
+  font: 1.125rem/1.5 Karla, system-ui, sans-serif;
 }
 
-.container::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.15; }
+h2:focus { outline: none; }
+
+.wrap { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+
+/* ===== HERO ===== */
+.hero { background: var(--mustard); padding-block: clamp(2rem, 6vw, 4rem); }
+.hero-inner { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
+h1 { font-size: clamp(3rem, 9vw, 6.25rem); line-height: .95; color: var(--ketchup); }
+.hero-burger { width: 100%; height: auto; }
+
+form { margin-top: 2rem; }
+label { display: block; margin-bottom: .5rem; font-weight: 700; }
+.add-row { display: flex; gap: .75rem; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: .7rem 1rem;
+  border: 3px solid var(--patty);
+  border-radius: .75rem;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+input::placeholder { color: #7c6a63; }
+#message { min-height: 1.5em; margin-top: .6rem; font-weight: 700; overflow-wrap: anywhere; }
+#message.error { color: var(--ketchup-dark); }
+
+.button {
+  padding: .7rem 1.35rem;
+  border: 3px solid var(--patty);
+  border-radius: .75rem;
+  background: var(--ketchup);
+  color: #fff;
+  font: 700 1.125rem/1.5 Karla, system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button:hover { background: var(--ketchup-dark); }
+.button:active { transform: translateY(2px); }
+.button:disabled { background: var(--patty); cursor: default; }
+:is(.button, .link-button, input):focus-visible { outline: 3px solid var(--patty); outline-offset: 3px; }
+
+/* ===== MENU ===== */
+main { background: var(--paper); }
+/* Diner checkerboard */
+main::before {
+  content: "";
+  display: block;
+  height: 32px;
+  background: repeating-conic-gradient(var(--patty) 0 25%, var(--paper) 0 50%) 0 0 / 32px 32px;
+}
+.menu { padding-block: 3rem 4rem; }
+.tickets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+.ticket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.75rem 1.25rem 1.5rem;
+  border: 3px solid var(--patty);
+  border-radius: 1.25rem;
+  text-align: center;
+}
+.ticket .burger { width: 9.5rem; height: auto; }
+.ticket .burger-name { font-size: 1.25rem; line-height: 1.3; max-width: 100%; overflow-wrap: anywhere; }
+.ticket .button { margin-top: auto; }
+
+.empty { display: none; margin-top: 1rem; }
+ul:not(:has(li)) + .empty { display: block; }
+
+/* ===== BITES =====
+   Each bite is a see-through circle cut out of the picture. */
+.burger {
+  --b1: 0%; --b2: 0%; --b3: 0%;
+  -webkit-mask:
+    radial-gradient(circle at 98% 22%, #0000 var(--b1), #000 calc(var(--b1) + .5%)),
+    radial-gradient(circle at 100% 72%, #0000 var(--b2), #000 calc(var(--b2) + .5%)),
+    radial-gradient(circle at 58% 2%, #0000 var(--b3), #000 calc(var(--b3) + .5%));
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.bite-1, .bite-3 { --b1: 27%; }
+.bite-2, .bite-3 { --b2: 30%; }
+.bite-3 { --b3: 25%; }
+
+/* ===== DEVOURED ===== */
+.devoured { background: var(--patty); color: #fff; padding-block: 3rem 4rem; }
+.devoured-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .75rem 2rem; }
+.devoured h2 { color: var(--mustard); }
+.link-button {
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.link-button:hover { color: var(--mustard); }
+.link-button:focus-visible { outline-color: var(--mustard); }
+.leftovers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+}
+.leftovers:not(:has(li)) { margin: 0; }
+.leftover { display: flex; align-items: center; gap: 1rem; min-width: 0; }
+.leftover .burger { width: 3.5rem; height: auto; flex: none; }
+.leftover .burger-name { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 700px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero-burger { order: -1; width: 11rem; }
+  .add-row { flex-direction: column; }
+
+  .tickets { gap: 1rem; }
+  .ticket {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: .75rem 1.25rem;
+    padding: 1.25rem;
+    justify-items: start;
+    text-align: left;
+  }
+  .ticket .burger { grid-row: span 2; width: 100%; }
+  .ticket .burger-name { align-self: end; }
 }
 
-/* ===== TITLE HEADER ===== */
-.title {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    color: black;
- 
+@media (prefers-reduced-motion: no-preference) {
+  .fresh { animation: drop .35s ease-out; }
+  @keyframes drop { from { transform: translateY(-1.5rem); opacity: 0; } }
 }
-
-.title h1 {
-    font-family:'Roboto',sans-serif;
-    margin-bottom: 0;
-    font-size: 55px;
-    text-align: center;
-}
-
-.title-image-h2 {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.title img {
-    width: 50%;
-    margin-top: 20px;
-}
-
-h2 {
-    font-family:'Roboto',sans-serif;
-    color: black; 
-}
-
-/* ===== DEVOURED SECTION ===== */
-
-#notDevoured h4 {
-    font-family:'Roboto',sans-serif;
-    color: black; 
-}
-
-.list {
-    font-family:'Roboto',sans-serif;
-    color: black;
-}
-
-.devoured {
-    box-shadow: 0px 1px 0px 0px #fff6af;
-	background:linear-gradient(to bottom, #ffec64 5%, #ffab23 100%);
-	background-color:#ffec64;
-	border-radius:6px;
-	border:1px solid #ffaa22;
-	display:inline-block;
-    cursor:pointer;
-    margin: 3px;
-	color:#333333;
-	font-family:Arial;
-    font-size:15px;
-	font-weight:bold;
-	padding:6px 24px;
-	text-decoration:none;
-	text-shadow:0px 1px 0px #ffee66;
-}
-
-.devoured:hover {
-    background:linear-gradient(to bottom, #ffab23 5%, #ffec64 100%);
-	background-color:#ffab23;
-}
-
-h3 {
-    font-family:'Roboto',sans-serif;
-    color: black;
-}
-#devoured h4 {
-    font-family:'Roboto',sans-serif;
-    color: black;
-}
-
-/* ===== ADD BURGER SECTION ===== */
-.create-burger {
-    padding-bottom: 20px;
-}
-
-.create-burger h4 {
-    font-family:'Roboto',sans-serif;
-    color: black;
-}
-
-.addNewBurger {
-    font-family:'Roboto',sans-serif;
-    color: black;
-    font-size: 18px;
-}
-
-#burgerName {
-    font-family:'Roboto',sans-serif;
-    margin-bottom: 20px;
-    color: black;
-}
-
-#burgerButton {
-    box-shadow: 0px 1px 0px 0px #fff6af;
-	background:linear-gradient(to bottom, #ffec64 5%, #ff2323 100%);
-	background-color:#ffec64;
-	border-radius:6px;
-	border:1px solid #ff2424;
-	display:inline-block;
-	cursor:pointer;
-	color:#333333;
-	font-family:Arial;
-	font-size:15px;
-	font-weight:bold;
-	padding:6px 24px;
-	text-decoration:none;
-	text-shadow:0px 1px 0px #ffa366;
-}
-
-#burgerButton:hover {
-    background:linear-gradient(to bottom, #ff2323 5%, #ffec64 100%);
-	background-color:#ff2323;
-}
-
-/* ===== MEDIA QUERIES ===== */
-@media screen and (max-width: 800px) {
-
-}
-
-@media screen and (max-width: 650px) {
-    .title-image-h2 {
-        display: none;
-    }
-
-    .title h1 {
-        font-size: 50px;
-    }
-}
-
