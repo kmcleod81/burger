@@ -4,7 +4,7 @@ Name a burger, add it to the menu, then devour it bite by bite.
 
 ![Eat Da Burger, with burgers on the menu and one already devoured](./docs/screenshot.jpg)
 
-I first built this app in 2020 to practice writing my own ORM. In December 2026 I came back to it to modernize the code and give it a new look.
+I first built this app in 2020, including the small ORM behind it. In December 2026 I came back to it to modernize the code and give it a new look.
 
 ## Features
 
